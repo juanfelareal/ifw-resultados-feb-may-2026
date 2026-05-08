@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFW — Resultados Feb–May 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0D1B2A;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        .presentation { width: 100vw; height: 100vh; position: relative; }
+
+        .slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 60px;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            overflow-y: auto;
+        }
+        .slide.active { opacity: 1; visibility: visible; }
+
+        .slide-light {
+            background: #F5F0EB;
+            color: #0D1B2A;
+            justify-content: flex-start;
+            padding-top: 90px;
+        }
+
+        .logo-small {
+            position: fixed; top: 30px; left: 30px;
+            width: 50px; height: auto; z-index: 100;
+        }
+
+        h1 {
+            font-size: 64px; font-weight: 900; text-align: center;
+            line-height: 1.1; max-width: 900px; margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+        h2 {
+            font-size: 44px; font-weight: 900; text-align: center;
+            line-height: 1.15; max-width: 900px; margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+        .highlight { color: #4ADE80; }
+        .slide-light .highlight { color: #16a34a; }
+        .subtitle {
+            font-size: 18px; color: #94A3B8; text-align: center; max-width: 760px;
+        }
+        .slide-light .subtitle { color: #64748B; }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 12px; font-weight: 700;
+            letter-spacing: 2px; text-transform: uppercase;
+            padding: 8px 20px; border-radius: 50px;
+            margin-bottom: 16px;
+        }
+        .section-tag-dark { background: rgba(74,222,128,0.15); color: #4ADE80; }
+        .section-tag-light { background: rgba(22,163,74,0.1); color: #16a34a; }
+
+        .brand-name {
+            font-size: 14px; font-weight: 700; letter-spacing: 3px;
+            color: #94A3B8; margin-bottom: 18px; text-transform: uppercase;
+        }
+
+        /* ===== HUB / INDEX ===== */
+        .months-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 14px; width: 100%; max-width: 1100px; margin-top: 8px;
+        }
+        .month-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 18px;
+            padding: 22px 24px; color: white; text-align: left;
+            cursor: pointer; font-family: inherit;
+            transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+            position: relative; display: flex; flex-direction: column; gap: 4px;
+        }
+        .month-card:hover {
+            transform: translateY(-4px);
+            background: rgba(74,222,128,0.08);
+            border-color: rgba(74,222,128,0.4);
+        }
+        .month-card.current {
+            border-color: rgba(74,222,128,0.5);
+            background: rgba(74,222,128,0.06);
+        }
+        .month-badge {
+            position: absolute; top: 14px; right: 14px;
+            font-size: 10px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; padding: 4px 10px; border-radius: 20px;
+            background: rgba(74,222,128,0.15); color: #4ADE80;
+        }
+        .month-name {
+            font-size: 24px; font-weight: 900; letter-spacing: -1px;
+        }
+        .month-meta {
+            font-size: 11px; color: #94A3B8; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+        }
+        .month-metric {
+            font-size: 26px; font-weight: 900; color: #4ADE80; letter-spacing: -1px;
+        }
+        .month-label {
+            font-size: 10px; color: #64748B; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .month-roas {
+            font-size: 11px; color: #4ADE80; font-weight: 700; margin-top: 6px;
+        }
+        .summary-link {
+            margin-top: 22px;
+            background: transparent;
+            border: 1px solid rgba(74,222,128,0.4);
+            color: #4ADE80;
+            font-size: 13px; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase;
+            padding: 12px 24px; border-radius: 50px;
+            cursor: pointer; font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        .summary-link:hover {
+            background: #4ADE80; color: #0D1B2A;
+        }
+
+        /* ===== METRICS TABLE ===== */
+        .metrics-table-container {
+            width: 100%; max-width: 1000px; margin-bottom: 14px;
+        }
+        .metrics-table {
+            width: 100%; border-collapse: separate; border-spacing: 0;
+            border-radius: 16px; overflow: hidden;
+            background: white; border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .metrics-table thead th {
+            padding: 14px 18px;
+            font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            color: #64748B; text-align: left;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        .metrics-table thead th:not(:first-child) { text-align: center; }
+        .metrics-table tbody td {
+            padding: 14px 18px; font-size: 15px; font-weight: 600;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+        .metrics-table tbody td:first-child {
+            color: #0D1B2A; font-weight: 700; font-size: 13px;
+        }
+        .metrics-table tbody td:not(:first-child) { text-align: center; }
+        .metrics-table tbody tr:last-child td { border-bottom: none; }
+        .metrics-table tbody tr:hover { background: rgba(74,222,128,0.04); }
+
+        .metric-value {
+            font-size: 17px; font-weight: 900; color: #0D1B2A;
+        }
+        .metric-change {
+            display: inline-block; font-size: 11px; font-weight: 700;
+            padding: 3px 9px; border-radius: 20px; margin-left: 6px;
+        }
+        .metric-change.up { background: rgba(22,163,74,0.12); color: #16a34a; }
+        .metric-change.down { background: rgba(239,68,68,0.12); color: #dc2626; }
+        .metric-change.neutral { background: rgba(245,158,11,0.12); color: #b45309; }
+
+        /* ===== TOP PRODUCTS ===== */
+        .top-products {
+            display: flex; gap: 12px; width: 100%; max-width: 1000px;
+        }
+        .product-card {
+            flex: 1; background: white;
+            border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            border-radius: 14px; padding: 14px 18px;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover { transform: translateY(-2px); }
+        .product-rank {
+            width: 32px; height: 32px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 900; flex-shrink: 0;
+        }
+        .rank-1 { background: rgba(251,191,36,0.18); color: #b45309; }
+        .rank-2 { background: rgba(148,163,184,0.18); color: #475569; }
+        .rank-3 { background: rgba(180,130,90,0.18); color: #92400e; }
+        .product-info { flex: 1; min-width: 0; }
+        .product-name {
+            font-size: 13px; font-weight: 700; color: #0D1B2A;
+            line-height: 1.3; white-space: nowrap; overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .product-units {
+            font-size: 11px; color: #64748B; font-weight: 600; margin-top: 2px;
+        }
+        .product-revenue {
+            font-size: 16px; font-weight: 900; color: #16a34a; white-space: nowrap;
+        }
+
+        /* ===== CAMPAIGN CARDS ===== */
+        .campaigns-list {
+            width: 100%; max-width: 1000px; margin-top: 10px;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .campaign-card {
+            background: white;
+            border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            border-radius: 14px; padding: 14px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 14px; transition: transform 0.3s ease;
+            position: relative;
+        }
+        .campaign-card:hover { transform: translateY(-2px); }
+        .camp-name {
+            font-size: 14px; font-weight: 700; color: #0D1B2A;
+            flex: 1; min-width: 0;
+        }
+        .camp-metrics {
+            display: flex; gap: 22px; align-items: center; flex-shrink: 0;
+        }
+        .camp-metric { text-align: center; }
+        .camp-metric-value {
+            font-size: 16px; font-weight: 900; color: #0D1B2A;
+        }
+        .camp-metric-label {
+            font-size: 10px; color: #94A3B8; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .camp-roas {
+            background: #0D1B2A; color: #4ADE80;
+            padding: 6px 14px; border-radius: 50px;
+            font-size: 14px; font-weight: 900; white-space: nowrap;
+            min-width: 64px; text-align: center;
+        }
+        .camp-roas.bad { background: #fef2f2; color: #ef4444; }
+        .camp-roas.good { background: #dcfce7; color: #16a34a; }
+        .camp-roas.na { background: #f1f5f9; color: #94A3B8; }
+        .camp-best { border: 2px solid #16a34a; }
+        .camp-best-tag {
+            position: absolute; top: -10px; right: 18px;
+            background: #16a34a; color: white;
+            font-size: 10px; font-weight: 700; padding: 3px 12px;
+            border-radius: 50px; letter-spacing: 0.5px;
+        }
+        .camp-off { opacity: 0.62; }
+        .camp-off-tag {
+            font-size: 10px; color: #94A3B8; font-weight: 500;
+        }
+
+        /* ===== HERO PILLS / MARZO ===== */
+        .hero-pills {
+            display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;
+            justify-content: center;
+        }
+        .hero-pill {
+            display: flex; align-items: center; gap: 8px;
+            background: rgba(74,222,128,0.1);
+            border: 1px solid rgba(74,222,128,0.25);
+            padding: 9px 18px; border-radius: 50px;
+            font-size: 13px; font-weight: 600; color: #4ADE80;
+        }
+
+        /* ===== FUNNEL ===== */
+        .funnel {
+            display: flex; align-items: flex-end; gap: 10px;
+            margin-top: 10px; max-width: 800px; width: 100%;
+            justify-content: center;
+        }
+        .funnel-step {
+            display: flex; flex-direction: column; align-items: center; flex: 1;
+        }
+        .funnel-bar {
+            width: 100%; max-width: 130px;
+            background: linear-gradient(180deg, #16a34a, #0D1B2A);
+            border-radius: 12px 12px 4px 4px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: flex-end;
+            padding: 16px 10px;
+        }
+        .funnel-number { font-size: 26px; font-weight: 900; color: white; }
+        .funnel-pct { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.7); }
+        .funnel-label {
+            margin-top: 10px; font-size: 12px; font-weight: 700;
+            color: #64748B; text-transform: uppercase; letter-spacing: 0.5px;
+            text-align: center;
+        }
+        .funnel-arrow { font-size: 22px; color: #16a34a; margin-bottom: 50px; font-weight: 900; }
+
+        /* ===== SPLIT CARDS (Hot Sale) ===== */
+        .split-row {
+            display: flex; gap: 14px; width: 100%; max-width: 900px; margin-top: 14px;
+        }
+        .split-card {
+            flex: 1; border-radius: 16px; padding: 22px; text-align: center;
+        }
+        .split-card.hotsale {
+            background: linear-gradient(135deg, #16a34a, #0D1B2A); color: white;
+        }
+        .split-card.post {
+            background: white; color: #0D1B2A;
+            border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+        .split-tag {
+            font-size: 11px; font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase; margin-bottom: 8px;
+        }
+        .split-card.hotsale .split-tag { color: #4ADE80; }
+        .split-card.post .split-tag { color: #64748B; }
+        .split-amount {
+            font-size: 32px; font-weight: 900; margin-bottom: 4px;
+            letter-spacing: -1px;
+        }
+        .split-card.hotsale .split-amount { color: white; }
+        .split-card.post .split-amount { color: #0D1B2A; }
+        .split-detail {
+            font-size: 12px; margin-top: 10px; line-height: 1.5;
+        }
+        .split-card.hotsale .split-detail { color: rgba(255,255,255,0.85); }
+        .split-card.post .split-detail { color: #64748B; }
+        .split-detail strong { font-weight: 800; }
+        .split-card.post .split-detail strong { color: #16a34a; }
+
+        /* ===== EXECUTIVE SUMMARY ===== */
+        .ytd-hero {
+            width: 100%; max-width: 1000px;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 12px; margin-bottom: 16px;
+        }
+        .ytd-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px; padding: 18px 20px;
+        }
+        .ytd-label {
+            font-size: 10px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            color: #94A3B8; margin-bottom: 8px;
+        }
+        .ytd-value {
+            font-size: 26px; font-weight: 900; color: #ffffff;
+            letter-spacing: -1px; line-height: 1.1;
+        }
+        .ytd-sub {
+            font-size: 11px; color: #4ADE80; font-weight: 700; margin-top: 4px;
+        }
+
+        .months-timeline {
+            width: 100%; max-width: 1000px;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .timeline-row {
+            display: grid; grid-template-columns: 130px 1fr 130px 100px;
+            align-items: center; gap: 16px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px; padding: 12px 18px;
+        }
+        .timeline-month {
+            font-size: 14px; font-weight: 800; color: #ffffff;
+        }
+        .timeline-month small {
+            display: block; font-size: 10px; color: #64748B;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+            margin-top: 2px;
+        }
+        .timeline-bar-track {
+            height: 9px; background: rgba(255,255,255,0.08);
+            border-radius: 10px; overflow: hidden;
+        }
+        .timeline-bar-fill {
+            height: 100%; border-radius: 10px;
+        }
+        .timeline-bar-fill.green { background: #4ADE80; }
+        .timeline-bar-fill.yellow { background: #FBBF24; }
+        .timeline-bar-fill.red { background: #F87171; }
+        .timeline-amount {
+            font-size: 14px; font-weight: 900; color: #ffffff; text-align: right;
+        }
+        .timeline-roas {
+            font-size: 13px; font-weight: 700; text-align: right;
+        }
+        .timeline-roas.green { color: #4ADE80; }
+        .timeline-roas.yellow { color: #FBBF24; }
+        .timeline-roas.red { color: #F87171; }
+
+        /* ===== INSIGHTS LIST ===== */
+        .insights-list {
+            max-width: 900px; width: 100%; margin-top: 14px;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .insight-item {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 16px 22px; display: flex; align-items: flex-start; gap: 14px;
+        }
+        .insight-icon {
+            width: 30px; height: 30px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; flex-shrink: 0; font-weight: 900;
+        }
+        .insight-icon.green { background: rgba(74,222,128,0.18); color: #4ADE80; }
+        .insight-icon.orange { background: rgba(251,191,36,0.18); color: #FBBF24; }
+        .insight-icon.red { background: rgba(248,113,113,0.18); color: #F87171; }
+        .insight-text {
+            font-size: 13px; color: #ffffff; line-height: 1.5;
+        }
+        .insight-text strong { font-weight: 800; color: #4ADE80; }
+
+        /* ===== SLIDE NOTE ===== */
+        .slide-note {
+            display: flex; align-items: center; gap: 8px;
+            margin-top: 14px; padding: 10px 18px;
+            background: rgba(245,158,11,0.08);
+            border: 1px solid rgba(245,158,11,0.2);
+            border-radius: 10px;
+            font-size: 12px; font-weight: 600;
+            color: #b45309; max-width: 900px; width: 100%;
+        }
+        .slide-note-info {
+            background: rgba(59,130,246,0.08);
+            border-color: rgba(59,130,246,0.2);
+            color: #2563eb;
+        }
+        .slide-light .slide-note { color: #b45309; }
+
+        /* ===== NAVIGATION ===== */
+        .navigation {
+            position: fixed; bottom: 30px; right: 30px;
+            display: flex; gap: 12px; z-index: 100;
+        }
+        .nav-btn {
+            width: 48px; height: 48px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%; color: white; font-size: 18px;
+            cursor: pointer; transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .nav-btn:hover { background: #4ADE80; color: #0D1B2A; border-color: #4ADE80; }
+        .nav-btn.light-mode {
+            background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.12); color: #0D1B2A;
+        }
+        .nav-btn.light-mode:hover { background: #16a34a; color: white; border-color: #16a34a; }
+
+        .progress {
+            position: fixed; bottom: 0; left: 0; height: 4px;
+            background: #4ADE80; transition: width 0.3s ease; z-index: 100;
+        }
+        .slide-counter {
+            position: fixed; bottom: 38px; left: 30px;
+            font-size: 13px; color: #64748B; z-index: 100;
+        }
+        .fullscreen-hint {
+            position: fixed; top: 30px; right: 30px;
+            font-size: 12px; color: #64748B; z-index: 100;
+        }
+        .home-btn {
+            position: fixed; top: 30px; right: 200px;
+            font-size: 11px; color: #64748B; z-index: 100;
+            background: transparent; border: 1px solid rgba(255,255,255,0.15);
+            padding: 6px 14px; border-radius: 50px; cursor: pointer;
+            font-family: inherit; font-weight: 600; letter-spacing: 1px;
+            text-transform: uppercase; transition: all 0.3s ease;
+        }
+        .home-btn:hover { color: #4ADE80; border-color: #4ADE80; }
+        .home-btn.light-mode { color: #64748B; border-color: rgba(0,0,0,0.15); }
+        .home-btn.light-mode:hover { color: #16a34a; border-color: #16a34a; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .slide { padding: 30px 20px; padding-top: 80px; justify-content: flex-start; }
+            .slide-light { padding-top: 80px; }
+            h1 { font-size: 30px; letter-spacing: -1px; }
+            h2 { font-size: 24px; letter-spacing: -1px; margin-bottom: 14px; }
+            .subtitle { font-size: 14px; }
+
+            .months-grid { grid-template-columns: 1fr; gap: 10px; }
+            .month-card { padding: 18px 20px; }
+            .month-name { font-size: 22px; }
+            .month-metric { font-size: 22px; }
+
+            .metrics-table-container { overflow-x: auto; }
+            .metrics-table thead th { font-size: 9px; padding: 10px 8px; letter-spacing: 0.5px; }
+            .metrics-table tbody td { padding: 10px 8px; font-size: 12px; }
+            .metric-value { font-size: 13px; }
+            .metric-change { font-size: 9px; padding: 2px 5px; display: block; margin-left: 0; margin-top: 3px; width: fit-content; }
+
+            .top-products { flex-direction: column; gap: 8px; }
+            .product-name { white-space: normal; }
+
+            .campaigns-list { gap: 8px; }
+            .campaign-card { flex-direction: column; align-items: flex-start; padding: 14px; gap: 10px; }
+            .camp-metrics { flex-wrap: wrap; gap: 14px; }
+
+            .split-row { flex-direction: column; gap: 10px; }
+            .split-amount { font-size: 26px; }
+
+            .funnel { flex-direction: column; align-items: center; gap: 6px; }
+            .funnel-step { flex-direction: row; gap: 12px; width: 100%; max-width: 350px; }
+            .funnel-bar {
+                width: auto; height: 50px !important; min-height: unset !important;
+                flex-direction: row; border-radius: 12px;
+                padding: 8px 18px; justify-content: center; gap: 8px;
+            }
+            .funnel-number { font-size: 18px; }
+            .funnel-label { margin-top: 0; text-align: left; }
+            .funnel-arrow { display: none; }
+
+            .ytd-hero { grid-template-columns: 1fr 1fr; }
+            .ytd-value { font-size: 20px; }
+
+            .timeline-row { grid-template-columns: 1fr; gap: 6px; padding: 12px 16px; }
+            .timeline-amount, .timeline-roas { text-align: left; }
+
+            .insights-list { gap: 8px; }
+            .insight-item { padding: 14px 16px; }
+            .insight-text { font-size: 12px; }
+
+            .hero-pills { flex-direction: column; align-items: center; }
+
+            .logo-small { width: 36px; top: 18px; left: 18px; }
+            .fullscreen-hint { display: none; }
+            .home-btn { display: none; }
+            .navigation { bottom: 18px; right: 18px; }
+            .nav-btn { width: 40px; height: 40px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <img src="logo-la-real.png" alt="LA REAL" class="logo-small">
+        <div class="progress" id="progress"></div>
+        <div class="slide-counter" id="slideCounter">1 / 11</div>
+        <div class="fullscreen-hint">Presiona F para pantalla completa</div>
+        <button class="home-btn" id="homeBtn" onclick="goToSlide(1)">← Inicio</button>
+
+        <!-- ==================== SLIDE 1: HUB / ÍNDICE ==================== -->
+        <div class="slide active" id="slide1">
+            <span class="section-tag section-tag-dark">IM Fit World · 2026</span>
+            <h2>Resultados <span class="highlight">Feb – May</span></h2>
+            <p class="subtitle" style="margin-bottom: 26px;">Reportes mensuales · Meta Ads + Shopify · Selecciona un mes para ver el detalle</p>
+            <div class="months-grid">
+                <button class="month-card" onclick="goToSlide(2)">
+                    <div class="month-name">Febrero</div>
+                    <div class="month-meta">Mes completo</div>
+                    <div class="month-metric">$11,8M</div>
+                    <div class="month-label">75 pedidos</div>
+                    <div class="month-roas">ROAS 1,20x</div>
+                </button>
+                <button class="month-card" onclick="goToSlide(4)">
+                    <div class="month-name">Marzo</div>
+                    <div class="month-meta">Hot Sale 1–10</div>
+                    <div class="month-metric">$18,5M</div>
+                    <div class="month-label">~119 pedidos</div>
+                    <div class="month-roas">ROAS 3,01x · Hot Sale</div>
+                </button>
+                <button class="month-card" onclick="goToSlide(6)">
+                    <div class="month-name">Abril</div>
+                    <div class="month-meta">Mes completo</div>
+                    <div class="month-metric">$10,2M</div>
+                    <div class="month-label">70 pedidos</div>
+                    <div class="month-roas">ROAS 1,57x</div>
+                </button>
+                <button class="month-card current" onclick="goToSlide(8)">
+                    <span class="month-badge">En curso</span>
+                    <div class="month-name">Mayo</div>
+                    <div class="month-meta">Parcial 1–8 may</div>
+                    <div class="month-metric">$2,44M</div>
+                    <div class="month-label">13 pedidos</div>
+                    <div class="month-roas">ROAS 3,13x</div>
+                </button>
+            </div>
+            <button class="summary-link" onclick="goToSlide(10)">Ver resumen ejecutivo →</button>
+        </div>
+
+        <!-- ==================== SLIDE 2: FEBRERO — MÉTRICAS ==================== -->
+        <div class="slide slide-light" id="slide2">
+            <span class="section-tag section-tag-light">Reporte Febrero 2026</span>
+            <h2>Resultados de <span class="highlight">febrero</span></h2>
+
+            <div class="metrics-table-container">
+                <table class="metrics-table">
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Febrero (28 días)</th>
+                            <th>vs. enero</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ventas netas</td>
+                            <td><span class="metric-value">$11.800.000</span></td>
+                            <td><span class="metric-change down">↓ 50%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pedidos</td>
+                            <td><span class="metric-value">75</span></td>
+                            <td><span class="metric-change down">↓ 28%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ticket promedio</td>
+                            <td><span class="metric-value">$158.000</span></td>
+                            <td><span class="metric-change down">↓ 33%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Tasa de conversión</td>
+                            <td><span class="metric-value">0,27%</span></td>
+                            <td><span class="metric-change down">↓ 45%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sesiones</td>
+                            <td><span class="metric-value">27.507</span></td>
+                            <td><span class="metric-change down">↓ 31%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Inversión Meta Ads</td>
+                            <td><span class="metric-value">$9.900.000</span></td>
+                            <td><span class="metric-change neutral">ROAS 1,20x</span></td>
+                        </tr>
+                        <tr>
+                            <td>Descuentos</td>
+                            <td><span class="metric-value">−$1.200.000</span></td>
+                            <td><span class="metric-change down">↓ 16%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="subtitle" style="font-size: 13px; margin-bottom: 8px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 1.5px;">Funnel de conversión</p>
+            <div class="funnel">
+                <div class="funnel-step">
+                    <div class="funnel-bar" style="height: 130px;">
+                        <div class="funnel-number">27.507</div>
+                        <div class="funnel-pct">100%</div>
+                    </div>
+                    <div class="funnel-label">Sesiones</div>
+                </div>
+                <div class="funnel-arrow">→</div>
+                <div class="funnel-step">
+                    <div class="funnel-bar" style="height: 70px;">
+                        <div class="funnel-number">533</div>
+                        <div class="funnel-pct">1,93%</div>
+                    </div>
+                    <div class="funnel-label">Carrito</div>
+                </div>
+                <div class="funnel-arrow">→</div>
+                <div class="funnel-step">
+                    <div class="funnel-bar" style="height: 50px;">
+                        <div class="funnel-number">184</div>
+                        <div class="funnel-pct">0,66%</div>
+                    </div>
+                    <div class="funnel-label">Checkout</div>
+                </div>
+                <div class="funnel-arrow">→</div>
+                <div class="funnel-step">
+                    <div class="funnel-bar" style="height: 38px;">
+                        <div class="funnel-number">75</div>
+                        <div class="funnel-pct">0,27%</div>
+                    </div>
+                    <div class="funnel-label">Compras</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: FEBRERO — CAMPAÑAS ==================== -->
+        <div class="slide slide-light" id="slide3">
+            <span class="section-tag section-tag-light">Febrero · Campañas Meta</span>
+            <h2>Rendimiento por <span class="highlight">campaña</span></h2>
+            <p class="subtitle" style="margin-bottom: 14px;">$9,9M invertidos · 1,34M impresiones · ROAS general 1,20x</p>
+            <div class="campaigns-list">
+                <div class="campaign-card camp-best">
+                    <div class="camp-best-tag">MAYOR INVERSIÓN</div>
+                    <div class="camp-name">ABO Catálogos · IFW</div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$2,8M</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">2.945</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">24</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas">1,26x</div>
+                    </div>
+                </div>
+                <div class="campaign-card camp-off">
+                    <div class="camp-name">ABO Públicos · Nuevos Videos <span class="camp-off-tag">(desactivada)</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$2,6M</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">2.522</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">12</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas bad">0,80x</div>
+                    </div>
+                </div>
+                <div class="campaign-card camp-off">
+                    <div class="camp-name">ABO Públicos · IFW <span class="camp-off-tag">(desactivada)</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$1,16M</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">3.535</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">1</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas bad">0,08x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <div class="camp-name">Beisbolera + Videos</div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$687K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">1.069</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">8</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas">1,39x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <div class="camp-name">Contenido Orgánico NY</div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$248K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">646</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">5,14%</div>
+                            <div class="camp-metric-label">CTR</div>
+                        </div>
+                        <div class="camp-roas na">— ROAS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: MARZO HOT SALE — MÉTRICAS ==================== -->
+        <div class="slide slide-light" id="slide4">
+            <span class="section-tag section-tag-light">Marzo 2026 · Hot Sale (1–10 mar)</span>
+            <h2>El <span class="highlight">Hot Sale</span> superó febrero en 5 días</h2>
+
+            <div class="split-row">
+                <div class="split-card hotsale">
+                    <div class="split-tag">HOT SALE · 1–5 MAR</div>
+                    <div class="split-amount">$16,97M</div>
+                    <div class="split-detail">
+                        <strong>110 pedidos</strong> · ticket $154K<br>
+                        ROAS <strong style="color:#4ADE80">3,01x</strong> · $5,6M invertidos<br>
+                        Conversión <strong style="color:#4ADE80">1,13%</strong> · $0 descuentos
+                    </div>
+                </div>
+                <div class="split-card post">
+                    <div class="split-tag">POST HOT SALE · 6–10 MAR</div>
+                    <div class="split-amount">$1,53M</div>
+                    <div class="split-detail">
+                        ~9 pedidos<br>
+                        ROAS <strong style="color:#dc2626">0,91x</strong> · $1,68M invertidos<br>
+                        Sin promo, las campañas no convierten igual
+                    </div>
+                </div>
+            </div>
+
+            <div class="metrics-table-container" style="margin-top: 18px;">
+                <table class="metrics-table">
+                    <thead>
+                        <tr>
+                            <th>Comparación</th>
+                            <th>Febrero (28 días)</th>
+                            <th>Hot Sale (5 días)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ventas netas</td>
+                            <td><span class="metric-value">$11,8M</span></td>
+                            <td><span class="metric-value" style="color:#16a34a">$16,97M</span> <span class="metric-change up">↑ 44%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pedidos</td>
+                            <td><span class="metric-value">75</span></td>
+                            <td><span class="metric-value" style="color:#16a34a">110</span> <span class="metric-change up">↑ 47%</span></td>
+                        </tr>
+                        <tr>
+                            <td>ROAS general</td>
+                            <td><span class="metric-value" style="color:#dc2626">1,20x</span></td>
+                            <td><span class="metric-value" style="color:#16a34a">3,01x</span> <span class="metric-change up">↑ 151%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Tasa conversión</td>
+                            <td><span class="metric-value" style="color:#dc2626">0,27%</span></td>
+                            <td><span class="metric-value" style="color:#16a34a">1,13%</span> <span class="metric-change up">↑ 318%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Descuentos</td>
+                            <td><span class="metric-value" style="color:#dc2626">−$1,2M</span></td>
+                            <td><span class="metric-value" style="color:#16a34a">$0</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="top-products">
+                <div class="product-card">
+                    <div class="product-rank rank-1">1</div>
+                    <div class="product-info">
+                        <div class="product-name">Vestido Tiffany Negro</div>
+                        <div class="product-units">Top 1 · precio full</div>
+                    </div>
+                    <div class="product-revenue">$1,5M</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-rank rank-2">2</div>
+                    <div class="product-info">
+                        <div class="product-name">Blusón Move Black</div>
+                        <div class="product-units">↑ 900%</div>
+                    </div>
+                    <div class="product-revenue">$1,33M</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-rank rank-3">3</div>
+                    <div class="product-info">
+                        <div class="product-name">Blusón Move Gris</div>
+                        <div class="product-units">↑ 568%</div>
+                    </div>
+                    <div class="product-revenue">$1,26M</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: MARZO — CAMPAÑAS ==================== -->
+        <div class="slide slide-light" id="slide5">
+            <span class="section-tag section-tag-light">Marzo · Campañas Hot Sale</span>
+            <h2>Las campañas que <span class="highlight">funcionaron</span></h2>
+            <p class="subtitle" style="margin-bottom: 14px;">$5,6M invertidos en Hot Sale · $1,68M post · 103 compras Meta</p>
+            <div class="campaigns-list">
+                <div class="campaign-card camp-best" style="border-color:#16a34a">
+                    <div class="camp-best-tag">MEJOR ROAS HOT SALE</div>
+                    <div class="camp-name">ABO Públicos · Nuevos Videos</div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$1,25M</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">1.653</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">39</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas good">5,23x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <div class="camp-name">ABO Catálogos · IFW · Hot Sale</div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$1,07M</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">963</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">23</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas">3,45x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <div class="camp-name">CBO Hot Days</div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$1,85M</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">2.346</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">33</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas">2,95x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <div class="camp-name">ABO Públicos · Nuevos Videos · Post Hot Sale</div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$784K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">986</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">6</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas">1,55x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <div class="camp-name">ABO Públicos · IA LR · Hot Sale</div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$736K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">885</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">6</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas">1,24x</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-note">
+                ⚠️ Post Hot Sale (6-10 mar): ABO Catálogos cayó de ROAS 3,45x a 0,46x — fatiga de audiencia (frecuencia 4,69)
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: ABRIL — MÉTRICAS ==================== -->
+        <div class="slide slide-light" id="slide6">
+            <span class="section-tag section-tag-light">Reporte Abril 2026 · Cierre de mes</span>
+            <h2>Resultados de <span class="highlight">abril</span></h2>
+
+            <div class="metrics-table-container">
+                <table class="metrics-table">
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Abril (1–30)</th>
+                            <th>vs. marzo (1–27)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ventas brutas</td>
+                            <td><span class="metric-value">$10.863.500</span></td>
+                            <td><span class="metric-change down">↓ 54%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ventas netas</td>
+                            <td><span class="metric-value">$10.214.600</span></td>
+                            <td><span class="metric-change down">↓ 56%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pedidos</td>
+                            <td><span class="metric-value">70</span></td>
+                            <td><span class="metric-change down">↓ 52%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ticket promedio</td>
+                            <td><span class="metric-value">$147.722</span></td>
+                            <td><span class="metric-change down">↓ 8%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Tasa de conversión</td>
+                            <td><span class="metric-value">0,51%</span></td>
+                            <td><span class="metric-change down">↓ 36%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sesiones</td>
+                            <td><span class="metric-value">13.325</span></td>
+                            <td><span class="metric-change down">↓ 24%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Clientes habituales</td>
+                            <td><span class="metric-value">27,94%</span></td>
+                            <td><span class="metric-change down">↓ 4%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Inversión Meta Ads</td>
+                            <td><span class="metric-value">$6.488.546</span></td>
+                            <td><span class="metric-change neutral">ROAS 1,57x</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="top-products">
+                <div class="product-card">
+                    <div class="product-rank rank-1">1</div>
+                    <div class="product-info">
+                        <div class="product-name">Blusón IFW Blanco</div>
+                        <div class="product-units">↓ 2% vs marzo</div>
+                    </div>
+                    <div class="product-revenue">$912K</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-rank rank-2">2</div>
+                    <div class="product-info">
+                        <div class="product-name">ACE Classic Jersey</div>
+                        <div class="product-units">↑ 103% vs marzo</div>
+                    </div>
+                    <div class="product-revenue">$787K</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-rank rank-3">3</div>
+                    <div class="product-info">
+                        <div class="product-name">Vestido Tiffany Negro</div>
+                        <div class="product-units">↓ 70% (post-promo)</div>
+                    </div>
+                    <div class="product-revenue">$792K</div>
+                </div>
+            </div>
+
+            <div class="slide-note slide-note-info">
+                ℹ️ Caída esperada vs marzo: Hot Sale concentró $17M en 5 días. La conversión mejoró 89% vs febrero (0,27% → 0,51%).
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: ABRIL — CAMPAÑAS ==================== -->
+        <div class="slide slide-light" id="slide7">
+            <span class="section-tag section-tag-light">Abril · Campañas Meta</span>
+            <h2>Rendimiento por <span class="highlight">campaña</span></h2>
+            <p class="subtitle" style="margin-bottom: 14px;">$6,49M invertidos · 797K imp · ROAS general 1,33x · 55 compras Meta</p>
+            <div class="campaigns-list">
+                <div class="campaign-card camp-best" style="border-color:#16a34a">
+                    <div class="camp-best-tag">MEJOR ROAS · ACTIVA</div>
+                    <div class="camp-name">Nuevo contenido Abril · Abierto + RMKT</div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$388K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">425</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">11</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas good">4,99x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <div class="camp-name">Legado · RMKT + Ciudades PPales <span class="camp-off-tag">(activa)</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$93K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">78</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">3</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas good">3,97x</div>
+                    </div>
+                </div>
+                <div class="campaign-card camp-off">
+                    <div class="camp-name">ABO Públicos · Nuevos Videos – Copia <span class="camp-off-tag">(desactivada)</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$694K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">413</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">7</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas">1,73x</div>
+                    </div>
+                </div>
+                <div class="campaign-card camp-off">
+                    <div class="camp-name">ABO Públicos · Nuevos Videos <span class="camp-off-tag">(desactivada)</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$1,19M</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">1.203</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">13</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas">1,54x</div>
+                    </div>
+                </div>
+                <div class="campaign-card camp-off">
+                    <div class="camp-name">ABO Sets <span class="camp-off-tag">(desactivada)</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$1,49M</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">1.744</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">9</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas bad">0,97x</div>
+                    </div>
+                </div>
+                <div class="campaign-card camp-off">
+                    <div class="camp-name">ABO Catálogos · IFW <span class="camp-off-tag">(desactivada)</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$411K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">469</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">2</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas bad">0,33x</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-note">
+                💡 "Nuevo contenido Abril" (creativos frescos) está sosteniendo el ROAS post-Hot Sale — replica el patrón de "Nuevos Videos" en marzo (5,23x).
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: MAYO — MÉTRICAS PARCIALES ==================== -->
+        <div class="slide slide-light" id="slide8">
+            <span class="section-tag section-tag-light">Mayo 2026 · Parcial 1–8 may</span>
+            <h2>Mayo arranca con <span class="highlight">ROAS 3,13x</span></h2>
+
+            <div class="metrics-table-container">
+                <table class="metrics-table">
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Mayo (1–8 may · 8 días)</th>
+                            <th>vs. mismo período abril</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ventas brutas</td>
+                            <td><span class="metric-value">$2.659.500</span></td>
+                            <td><span class="metric-change down">↓ 85%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ventas netas</td>
+                            <td><span class="metric-value">$2.435.500</span></td>
+                            <td><span class="metric-change down">↓ 86%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pedidos</td>
+                            <td><span class="metric-value">13</span></td>
+                            <td><span class="metric-change down">↓ 89%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ticket promedio</td>
+                            <td><span class="metric-value">$196.961</span></td>
+                            <td><span class="metric-change up">↑ 32%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Tasa de conversión</td>
+                            <td><span class="metric-value">0,55%</span></td>
+                            <td><span class="metric-change down">↓ 44%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sesiones</td>
+                            <td><span class="metric-value">2.329</span></td>
+                            <td><span class="metric-change down">↓ 79%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Clientes habituales</td>
+                            <td><span class="metric-value">30,76%</span></td>
+                            <td><span class="metric-change up">↑ 29%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Inversión Meta Ads</td>
+                            <td><span class="metric-value">$777.318</span></td>
+                            <td><span class="metric-change neutral">ROAS 3,13x</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="top-products">
+                <div class="product-card">
+                    <div class="product-rank rank-1">1</div>
+                    <div class="product-info">
+                        <div class="product-name">Blusón Move Black</div>
+                        <div class="product-units">↓ 74% vs mar (post-promo)</div>
+                    </div>
+                    <div class="product-revenue">$342K</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-rank rank-2">2</div>
+                    <div class="product-info">
+                        <div class="product-name">Blusón IFW Rojo</div>
+                        <div class="product-units">Producto nuevo</div>
+                    </div>
+                    <div class="product-revenue">$190K</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-rank rank-3">3</div>
+                    <div class="product-info">
+                        <div class="product-name">Blusón IFW Blanco</div>
+                        <div class="product-units">↓ 42%</div>
+                    </div>
+                    <div class="product-revenue">$171K</div>
+                </div>
+            </div>
+
+            <div class="slide-note slide-note-info">
+                ℹ️ Datos parciales (1–8 may). ROAS y ticket promedio mejoran vs abril — clientes habituales suben +29%.
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: MAYO — CAMPAÑAS ==================== -->
+        <div class="slide slide-light" id="slide9">
+            <span class="section-tag section-tag-light">Mayo · Campañas Meta</span>
+            <h2>Las activas en <span class="highlight">mayo</span></h2>
+            <p class="subtitle" style="margin-bottom: 14px;">$777K invertidos · 54.884 imp · ROAS promedio 1,94x · 8 compras Meta</p>
+            <div class="campaigns-list">
+                <div class="campaign-card camp-best" style="border-color:#16a34a">
+                    <div class="camp-best-tag">SOSTIENE EL ROAS</div>
+                    <div class="camp-name">Nuevo contenido Abril · Abierto + RMKT</div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$279K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">276</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">4</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas good">3,27x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <div class="camp-name">Madres · IFW · Videos Nuevos <span class="camp-off-tag">(desde 6 may · activa)</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$143K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">133</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">2</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas">2,19x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <div class="camp-name">Legado · RMKT + Ciudades PPales <span class="camp-off-tag">(activa)</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$229K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">224</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">2</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas">1,22x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <div class="camp-name">Kids · Abierto + Remarketing <span class="camp-off-tag">(desde 5 may · activa)</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$126K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">99</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">—</div>
+                            <div class="camp-metric-label">Compras</div>
+                        </div>
+                        <div class="camp-roas na">— ROAS</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-note">
+                ⚠️ Kids (recién lanzada) no ha generado compras. Campañas Madres y Legado están aprendiendo — esperar 5-7 días más.
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 10: RESUMEN EJECUTIVO ==================== -->
+        <div class="slide" id="slide10">
+            <span class="section-tag section-tag-dark">Acumulado 2026</span>
+            <h2>Resumen <span class="highlight">ejecutivo</span></h2>
+
+            <div class="ytd-hero">
+                <div class="ytd-card">
+                    <div class="ytd-label">Ventas netas YTD</div>
+                    <div class="ytd-value">$42,9M</div>
+                    <div class="ytd-sub">Feb + Mar + Abr + May parcial</div>
+                </div>
+                <div class="ytd-card">
+                    <div class="ytd-label">Pedidos YTD</div>
+                    <div class="ytd-value">~277</div>
+                    <div class="ytd-sub">75 feb · 119 mar · 70 abr · 13 may</div>
+                </div>
+                <div class="ytd-card">
+                    <div class="ytd-label">Inversión Meta YTD</div>
+                    <div class="ytd-value">$24,4M</div>
+                    <div class="ytd-sub">ROAS promedio 1,76x</div>
+                </div>
+                <div class="ytd-card">
+                    <div class="ytd-label">Hito del año</div>
+                    <div class="ytd-value">Hot Sale</div>
+                    <div class="ytd-sub">$17M en 5 días · ROAS 3,01x</div>
+                </div>
+            </div>
+
+            <div class="months-timeline">
+                <div class="timeline-row">
+                    <div class="timeline-month">Febrero<small>1 — 28 feb</small></div>
+                    <div class="timeline-bar-track">
+                        <div class="timeline-bar-fill red" style="width: 28%;"></div>
+                    </div>
+                    <div class="timeline-amount">$11,80M</div>
+                    <div class="timeline-roas red">ROAS 1,20x</div>
+                </div>
+                <div class="timeline-row">
+                    <div class="timeline-month">Marzo<small>Hot Sale 1–10 mar</small></div>
+                    <div class="timeline-bar-track">
+                        <div class="timeline-bar-fill green" style="width: 100%;"></div>
+                    </div>
+                    <div class="timeline-amount">$18,50M</div>
+                    <div class="timeline-roas green">ROAS 3,01x</div>
+                </div>
+                <div class="timeline-row">
+                    <div class="timeline-month">Abril<small>1 — 30 abr</small></div>
+                    <div class="timeline-bar-track">
+                        <div class="timeline-bar-fill yellow" style="width: 55%;"></div>
+                    </div>
+                    <div class="timeline-amount">$10,21M</div>
+                    <div class="timeline-roas yellow">ROAS 1,57x</div>
+                </div>
+                <div class="timeline-row">
+                    <div class="timeline-month">Mayo<small>1 — 8 may · parcial</small></div>
+                    <div class="timeline-bar-track">
+                        <div class="timeline-bar-fill green" style="width: 13%;"></div>
+                    </div>
+                    <div class="timeline-amount">$2,44M</div>
+                    <div class="timeline-roas green">ROAS 3,13x</div>
+                </div>
+            </div>
+
+            <div class="insights-list">
+                <div class="insight-item">
+                    <div class="insight-icon green">✓</div>
+                    <div class="insight-text"><strong>Creativos frescos = ROAS arriba.</strong> "Nuevo contenido Abril" lleva 3 meses sosteniendo el ROAS más alto (4,99x abr · 3,27x may). Replica el patrón de "Nuevos Videos" en Hot Sale (5,23x).</div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-icon green">✓</div>
+                    <div class="insight-text"><strong>Hot Sale validó la fórmula.</strong> $17M en 5 días con $0 descuentos y conversión 1,13% (4x lo normal). El catálogo a precio full sí vende cuando hay urgencia + creativos nuevos.</div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-icon green">✓</div>
+                    <div class="insight-text"><strong>Mayo arranca mejor que abril.</strong> Ticket promedio +32% ($197K), clientes habituales +29% (30,76%), ROAS 3,13x vs 1,57x. La base de clientes está madurando.</div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-icon orange">!</div>
+                    <div class="insight-text"><strong>Las campañas viejas hay que apagarlas más rápido.</strong> ABO Sets ($1,49M, ROAS 0,97x) y ABO Catálogos abril ($411K, ROAS 0,33x) se dejaron correr demasiado — patrón de fatiga ya identificado en post-Hot Sale.</div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-icon orange">!</div>
+                    <div class="insight-text"><strong>Plan inmediato:</strong> escalar "Nuevo contenido Abril" + lanzar refresh de creativos cada 3-4 semanas. Madres y Kids necesitan 5-7 días más para optimizar antes de subir presupuesto.</div>
+                </div>
+            </div>
+
+            <div class="slide-note slide-note-info">
+                ℹ️ Última actualización: 8 de mayo · Marzo refleja Hot Sale + post (1–10 mar). Total YTD aproximado.
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 11: CIERRE ==================== -->
+        <div class="slide" id="slide11">
+            <img src="logo-la-real.png" alt="LA REAL" style="width: 110px; margin-bottom: 24px; opacity: 0.9;">
+            <div class="brand-name">IM Fit World · 2026</div>
+            <h1>Próximos <span class="highlight">pasos</span></h1>
+            <p class="subtitle" style="max-width: 680px; line-height: 1.7; margin-bottom: 26px; font-size: 16px;">
+                Mayo arranca fuerte con ROAS <strong style="color:white">3,13x</strong>. La estrategia es clara: creativos nuevos cada 3-4 semanas, escalar lo que funciona, apagar rápido lo que no.
+            </p>
+            <div class="hero-pills">
+                <div class="hero-pill">Escalar "Nuevo contenido Abril" · ROAS 3,27x</div>
+                <div class="hero-pill">Optimizar Madres + Kids (recién lanzadas)</div>
+                <div class="hero-pill">Refresh de creativos cada 3 semanas</div>
+                <div class="hero-pill">Reportes cada 15 días</div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="btnPrev" onclick="prevSlide()">←</button>
+            <button class="nav-btn" id="btnNext" onclick="nextSlide()">→</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 11;
+
+        function goToSlide(n) {
+            currentSlide = n;
+            showSlide(n);
+        }
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            const slide = document.getElementById(`slide${n}`);
+            slide.classList.add('active');
+            document.getElementById('slideCounter').textContent = `${n} / ${totalSlides}`;
+            document.getElementById('progress').style.width = `${(n / totalSlides) * 100}%`;
+
+            const isLight = slide.classList.contains('slide-light');
+            const prevBtn = document.getElementById('btnPrev');
+            const nextBtn = document.getElementById('btnNext');
+            const homeBtn = document.getElementById('homeBtn');
+            if (isLight) {
+                prevBtn.classList.add('light-mode');
+                nextBtn.classList.add('light-mode');
+                homeBtn.classList.add('light-mode');
+                document.getElementById('slideCounter').style.color = '#94A3B8';
+            } else {
+                prevBtn.classList.remove('light-mode');
+                nextBtn.classList.remove('light-mode');
+                homeBtn.classList.remove('light-mode');
+                document.getElementById('slideCounter').style.color = '#64748B';
+            }
+
+            homeBtn.style.display = (n === 1) ? 'none' : '';
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) { currentSlide++; showSlide(currentSlide); }
+        }
+        function prevSlide() {
+            if (currentSlide > 1) { currentSlide--; showSlide(currentSlide); }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nextSlide(); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+            else if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+            else if (e.key === 'Home' || e.key === 'h' || e.key === 'H') { goToSlide(1); }
+        });
+
+        document.querySelector('.presentation').addEventListener('click', (e) => {
+            if (e.target.closest('.navigation') || e.target.closest('.month-card') || e.target.closest('.summary-link') || e.target.closest('.home-btn')) return;
+            nextSlide();
+        });
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+            else document.exitFullscreen();
+        }
+
+        showSlide(1);
+    </script>
+</body>
+</html>
