@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IFW — Resultados Feb–May 2026</title>
+    <title>IFW — Resultados Feb–Jun 2026</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -73,8 +73,8 @@
 
         /* ===== HUB / INDEX ===== */
         .months-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr);
-            gap: 14px; width: 100%; max-width: 1100px; margin-top: 8px;
+            display: grid; grid-template-columns: repeat(5, 1fr);
+            gap: 12px; width: 100%; max-width: 1200px; margin-top: 8px;
         }
         .month-card {
             background: rgba(255,255,255,0.05);
@@ -205,6 +205,111 @@
         .product-revenue {
             font-size: 16px; font-weight: 900; color: #16a34a; white-space: nowrap;
         }
+
+        /* ===== MEGA PRIMA SUMMARY ===== */
+        .mp-summary {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 12px; width: 100%; max-width: 1000px; margin-bottom: 18px; margin-top: 4px;
+        }
+        .mp-stat {
+            background: white; border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            border-radius: 14px; padding: 16px 18px; text-align: center;
+        }
+        .mp-stat.accent { background: linear-gradient(135deg, #16a34a, #0D1B2A); border: none; }
+        .mp-stat-value { font-size: 26px; font-weight: 900; color: #0D1B2A; letter-spacing: -1px; line-height: 1.05; }
+        .mp-stat.accent .mp-stat-value { color: #ffffff; }
+        .mp-stat-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #94A3B8; margin-top: 6px; }
+        .mp-stat.accent .mp-stat-label { color: #4ADE80; }
+
+        /* ===== ADS PODIUM ===== */
+        .ads-podium {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 14px; width: 100%; max-width: 1000px; margin-bottom: 14px;
+        }
+        .ad-card {
+            background: white; border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            border-radius: 16px; padding: 14px 14px 16px; text-align: center;
+            position: relative; display: flex; flex-direction: column; align-items: center;
+            transition: transform 0.3s ease;
+        }
+        .ad-card:hover { transform: translateY(-3px); }
+        .ad-card.gold { border: 2px solid #16a34a; }
+        .ad-thumb {
+            width: 100%; height: 210px; object-fit: cover;
+            border-radius: 12px; margin-bottom: 12px; background: #e9e4dd; display: block;
+        }
+        .ad-thumb-wrap { position: relative; width: 100%; margin-bottom: 12px; }
+        .ad-thumb-wrap .ad-thumb { margin-bottom: 0; }
+        .ad-thumb-wrap .ad-play {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            pointer-events: none;
+        }
+        .ad-thumb-wrap .ad-play::after {
+            content: '▶'; width: 52px; height: 52px; border-radius: 50%;
+            background: rgba(13,27,42,0.7); color: #fff; font-size: 18px; padding-left: 4px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .ad-video-tag {
+            position: absolute; bottom: 8px; left: 8px;
+            background: rgba(13,27,42,0.78); color: #fff; font-size: 10px; font-weight: 700;
+            padding: 3px 9px; border-radius: 7px; letter-spacing: 0.5px;
+        }
+        .ad-head { display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .ad-medal {
+            width: 30px; height: 30px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 900; flex-shrink: 0;
+        }
+        .ad-medal.g1 { background: rgba(251,191,36,0.18); color: #b45309; }
+        .ad-medal.g2 { background: rgba(148,163,184,0.18); color: #475569; }
+        .ad-medal.g3 { background: rgba(180,130,90,0.18); color: #92400e; }
+        .ad-roas { font-size: 34px; font-weight: 900; color: #16a34a; letter-spacing: -2px; line-height: 1; }
+        .ad-roas-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #94A3B8; }
+        .ad-name { font-size: 15px; font-weight: 900; color: #0D1B2A; margin-top: 10px; }
+        .ad-camp { font-size: 10px; font-weight: 700; color: #16a34a; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px; }
+        .ad-sales-row { display: flex; gap: 7px; width: 100%; margin-top: 12px; }
+        .ad-sale { flex: 1; background: #F5F0EB; border-radius: 10px; padding: 8px 4px; }
+        .ad-sale strong { display: block; font-size: 15px; font-weight: 900; color: #0D1B2A; letter-spacing: -0.5px; }
+        .ad-sale.accent strong { color: #16a34a; }
+        .ad-sale span { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; color: #94A3B8; }
+        .ad-best-tag {
+            position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            background: #16a34a; color: white; font-size: 10px; font-weight: 700;
+            padding: 3px 12px; border-radius: 50px; letter-spacing: 0.5px; white-space: nowrap; z-index: 2;
+        }
+        .ad-mini-thumb {
+            width: 46px; height: 46px; object-fit: cover; border-radius: 10px;
+            flex-shrink: 0; background: #e9e4dd;
+        }
+
+        /* ===== DUAL COLUMN (tráfico / whatsapp) ===== */
+        .dual-col {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 16px; width: 100%; max-width: 1000px;
+        }
+        .dual-panel {
+            background: white; border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+            border-radius: 16px; padding: 20px;
+        }
+        .dual-head {
+            display: flex; align-items: baseline; justify-content: space-between;
+            margin-bottom: 4px;
+        }
+        .dual-title { font-size: 15px; font-weight: 900; color: #0D1B2A; letter-spacing: -0.5px; }
+        .dual-big { font-size: 34px; font-weight: 900; color: #16a34a; letter-spacing: -1.5px; line-height: 1; margin: 8px 0 2px; }
+        .dual-big-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #94A3B8; margin-bottom: 14px; }
+        .tr-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 9px 0; border-top: 1px solid rgba(0,0,0,0.06);
+        }
+        .tr-name { font-size: 12px; font-weight: 700; color: #0D1B2A; flex: 1; min-width: 0; padding-right: 10px; }
+        .tr-name small { display: block; font-size: 10px; color: #94A3B8; font-weight: 600; }
+        .tr-metric { text-align: right; flex-shrink: 0; }
+        .tr-val { font-size: 14px; font-weight: 900; color: #0D1B2A; }
+        .tr-cost { font-size: 11px; color: #64748B; font-weight: 700; }
 
         /* ===== CAMPAIGN CARDS ===== */
         .campaigns-list {
@@ -500,6 +605,13 @@
             .top-products { flex-direction: column; gap: 8px; }
             .product-name { white-space: normal; }
 
+            .ads-podium { grid-template-columns: 1fr; gap: 10px; }
+            .ad-roas { font-size: 32px; }
+            .ad-thumb { height: 240px; }
+            .mp-summary { grid-template-columns: 1fr 1fr; }
+            .mp-stat-value { font-size: 22px; }
+            .dual-col { grid-template-columns: 1fr; }
+
             .campaigns-list { gap: 8px; }
             .campaign-card { flex-direction: column; align-items: flex-start; padding: 14px; gap: 10px; }
             .camp-metrics { flex-wrap: wrap; gap: 14px; }
@@ -542,14 +654,14 @@
     <div class="presentation">
         <img src="logo-la-real.png" alt="LA REAL" class="logo-small">
         <div class="progress" id="progress"></div>
-        <div class="slide-counter" id="slideCounter">1 / 11</div>
+        <div class="slide-counter" id="slideCounter">1 / 15</div>
         <div class="fullscreen-hint">Presiona F para pantalla completa</div>
         <button class="home-btn" id="homeBtn" onclick="goToSlide(1)">← Inicio</button>
 
         <!-- ==================== SLIDE 1: HUB / ÍNDICE ==================== -->
         <div class="slide active" id="slide1">
             <span class="section-tag section-tag-dark">IM Fit World · 2026</span>
-            <h2>Resultados <span class="highlight">Feb – May</span></h2>
+            <h2>Resultados <span class="highlight">Feb – Jun</span></h2>
             <p class="subtitle" style="margin-bottom: 26px;">Reportes mensuales · Meta Ads + Shopify · Selecciona un mes para ver el detalle</p>
             <div class="months-grid">
                 <button class="month-card" onclick="goToSlide(2)">
@@ -573,16 +685,23 @@
                     <div class="month-label">70 pedidos</div>
                     <div class="month-roas">ROAS 1,57x</div>
                 </button>
-                <button class="month-card current" onclick="goToSlide(8)">
-                    <span class="month-badge">Cierre</span>
+                <button class="month-card" onclick="goToSlide(8)">
                     <div class="month-name">Mayo</div>
                     <div class="month-meta">Mes completo 1–31</div>
                     <div class="month-metric">$20,4M</div>
                     <div class="month-label">119 pedidos</div>
-                    <div class="month-roas">ROAS 1,46x · récord de ventas</div>
+                    <div class="month-roas">ROAS 1,46x · récord</div>
+                </button>
+                <button class="month-card current" onclick="goToSlide(10)">
+                    <span class="month-badge">En curso</span>
+                    <div class="month-name">Junio</div>
+                    <div class="month-meta">Parcial 1–22 jun</div>
+                    <div class="month-metric">$19,9M</div>
+                    <div class="month-label">129 pedidos</div>
+                    <div class="month-roas">ROAS 1,21x · va a récord</div>
                 </button>
             </div>
-            <button class="summary-link" onclick="goToSlide(10)">Ver resumen ejecutivo →</button>
+            <button class="summary-link" onclick="goToSlide(14)">Ver resumen ejecutivo →</button>
         </div>
 
         <!-- ==================== SLIDE 2: FEBRERO — MÉTRICAS ==================== -->
@@ -1395,31 +1514,436 @@
             </div>
         </div>
 
-        <!-- ==================== SLIDE 10: RESUMEN EJECUTIVO ==================== -->
-        <div class="slide" id="slide10">
+        <!-- ==================== SLIDE 10: JUNIO — MÉTRICAS PARCIALES ==================== -->
+        <div class="slide slide-light" id="slide10">
+            <span class="section-tag section-tag-light">Junio 2026 · Parcial 1–22 jun</span>
+            <h2>Junio ya casi <span class="highlight">iguala a mayo</span> en 22 días</h2>
+
+            <div class="metrics-table-container">
+                <table class="metrics-table">
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Junio (1–22)</th>
+                            <th>vs. may (mismos 22 días)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ventas brutas</td>
+                            <td><span class="metric-value">$21.027.200</span></td>
+                            <td><span class="metric-change up">↑ 17%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ventas netas</td>
+                            <td><span class="metric-value">$19.944.150</span></td>
+                            <td><span class="metric-change up">↑ 18%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pedidos</td>
+                            <td><span class="metric-value">129</span></td>
+                            <td><span class="metric-change up">↑ 28%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ticket promedio</td>
+                            <td><span class="metric-value">$155.745</span></td>
+                            <td><span class="metric-change down">↓ 7%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Tasa de conversión</td>
+                            <td><span class="metric-value">0,72%</span></td>
+                            <td><span class="metric-change up">↑ 14%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sesiones</td>
+                            <td><span class="metric-value">17.563</span></td>
+                            <td><span class="metric-change up">↑ 12%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Clientes habituales</td>
+                            <td><span class="metric-value">25%</span></td>
+                            <td><span class="metric-change down">↓ 4%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Inversión Meta Ads</td>
+                            <td><span class="metric-value">$12.189.813</span></td>
+                            <td><span class="metric-change neutral">ROAS 1,21x</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="top-products">
+                <div class="product-card">
+                    <div class="product-rank rank-1">1</div>
+                    <div class="product-info">
+                        <div class="product-name">Bluson Move Black · IFW</div>
+                        <div class="product-units">↑ 23% vs may</div>
+                    </div>
+                    <div class="product-revenue">$2,22M</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-rank rank-2">2</div>
+                    <div class="product-info">
+                        <div class="product-name">Vestido Tiffany Negro · IFW</div>
+                        <div class="product-units">Top recurrente</div>
+                    </div>
+                    <div class="product-revenue">$1,08M</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-rank rank-3">3</div>
+                    <div class="product-info">
+                        <div class="product-name">Bluson IFW Blanco</div>
+                        <div class="product-units">↑ 72% vs may</div>
+                    </div>
+                    <div class="product-revenue">$917K</div>
+                </div>
+            </div>
+
+            <div class="slide-note slide-note-info">
+                ℹ️ Junio va a récord: en solo 22 días ya alcanzó <strong>$19,94M netas</strong> (≈ todo mayo) y superó sus pedidos (129 vs 119). Conversión sube a 0,72% (↑14%). Proyección de mes completo ≈ <strong>$27M</strong>.
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 11: JUNIO — CAMPAÑAS ==================== -->
+        <div class="slide slide-light" id="slide11">
+            <span class="section-tag section-tag-light">Junio · Campañas Meta (1–22 jun)</span>
+            <h2>Las <span class="highlight">"Mega prima"</span> son las que escalan</h2>
+            <p class="subtitle" style="margin-bottom: 14px;">$12,19M invertidos · 1,89M imp · ROAS general 1,21x · ~$4M en tráfico sin retorno directo</p>
+            <div class="campaigns-list">
+                <div class="campaign-card camp-best" style="border-color:#16a34a">
+                    <div class="camp-best-tag">MEJOR ROAS · 14 JUN</div>
+                    <div class="camp-name">Mega prima</div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$2,40M</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">3.727</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">1,52%</div>
+                            <div class="camp-metric-label">CTR</div>
+                        </div>
+                        <div class="camp-roas good">3,28x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <div class="camp-name">Mega prima · Videos <span class="camp-off-tag">(desde 18 jun)</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$493K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">857</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">2,19%</div>
+                            <div class="camp-metric-label">CTR</div>
+                        </div>
+                        <div class="camp-roas good">3,07x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <div class="camp-name">Machetes · Nuevo contenido Abril · Abierto + RMKT</div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$1,84M</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">2.887</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">2,12%</div>
+                            <div class="camp-metric-label">CTR</div>
+                        </div>
+                        <div class="camp-roas">1,55x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <div class="camp-name">Ventas · Sección SALE</div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$1,48M</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">2.839</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">2,49%</div>
+                            <div class="camp-metric-label">CTR</div>
+                        </div>
+                        <div class="camp-roas">1,48x</div>
+                    </div>
+                </div>
+                <div class="campaign-card camp-off">
+                    <div class="camp-name">Tráfico al perfil · Best Sellers <span class="camp-off-tag">(sin ROAS directo)</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$2,08M</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">17.330</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">3,32%</div>
+                            <div class="camp-metric-label">CTR</div>
+                        </div>
+                        <div class="camp-roas na">— ROAS</div>
+                    </div>
+                </div>
+                <div class="campaign-card camp-off">
+                    <div class="camp-name">Cartagena · Tráfico a Instagram <span class="camp-off-tag">(tráfico, sin ROAS)</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$1,78M</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">9.932</div>
+                            <div class="camp-metric-label">Clics</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">1,79%</div>
+                            <div class="camp-metric-label">CTR</div>
+                        </div>
+                        <div class="camp-roas na">— ROAS</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-note">
+                ⚠️ ~$4M se fue a tráfico a perfil/Instagram/WhatsApp sin ROAS directo (Best Sellers $2,08M + Cartagena $1,78M). Las "Mega prima" son las únicas escalando con retorno (3,28x / 3,07x) — reasignar el gasto de tráfico ahí.
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 12: JUNIO — ANUNCIOS MEGA PRIMA ==================== -->
+        <div class="slide slide-light" id="slide12">
+            <span class="section-tag section-tag-light">Junio · Resumen ejecutivo · Mega prima</span>
+            <h2>Mega prima: <span class="highlight">$2,89M → $9,39M</span></h2>
+            <p class="subtitle" style="margin-bottom: 16px;">Las 2 campañas Mega prima según Meta Ads · 1–22 jun · valores sin IVA</p>
+
+            <div class="mp-summary">
+                <div class="mp-stat">
+                    <div class="mp-stat-value">$2,89M</div>
+                    <div class="mp-stat-label">Inversión total</div>
+                </div>
+                <div class="mp-stat accent">
+                    <div class="mp-stat-value">$9,39M</div>
+                    <div class="mp-stat-label">Ventas (Meta)</div>
+                </div>
+                <div class="mp-stat">
+                    <div class="mp-stat-value">3,24x</div>
+                    <div class="mp-stat-label">ROAS combinado</div>
+                </div>
+                <div class="mp-stat">
+                    <div class="mp-stat-value">61</div>
+                    <div class="mp-stat-label">Ventas · ticket $154K</div>
+                </div>
+            </div>
+
+            <div class="ads-podium">
+                <div class="ad-card gold">
+                    <div class="ad-best-tag">MEJOR ROAS</div>
+                    <img class="ad-thumb" src="ads/ad-7.jpg" alt="Anuncio #7">
+                    <div class="ad-head">
+                        <div class="ad-medal g1">1</div>
+                        <div><div class="ad-roas">6,56x</div><div class="ad-roas-label">ROAS</div></div>
+                    </div>
+                    <div class="ad-name">Anuncio #7</div>
+                    <div class="ad-camp">Mega prima</div>
+                    <div class="ad-sales-row">
+                        <div class="ad-sale"><strong>7</strong><span>Ventas</span></div>
+                        <div class="ad-sale accent"><strong>$932K</strong><span>Conversión</span></div>
+                        <div class="ad-sale"><strong>$142K</strong><span>Inversión</span></div>
+                    </div>
+                </div>
+                <div class="ad-card">
+                    <img class="ad-thumb" src="ads/ad-5.jpg" alt="Anuncio #5">
+                    <div class="ad-head">
+                        <div class="ad-medal g2">2</div>
+                        <div><div class="ad-roas">4,87x</div><div class="ad-roas-label">ROAS</div></div>
+                    </div>
+                    <div class="ad-name">Anuncio #5 · el que escala</div>
+                    <div class="ad-camp">Mega prima</div>
+                    <div class="ad-sales-row">
+                        <div class="ad-sale"><strong>22</strong><span>Ventas</span></div>
+                        <div class="ad-sale accent"><strong>$3,50M</strong><span>Conversión</span></div>
+                        <div class="ad-sale"><strong>$719K</strong><span>Inversión</span></div>
+                    </div>
+                </div>
+                <div class="ad-card">
+                    <div class="ad-thumb-wrap">
+                        <img class="ad-thumb" src="ads/ad-2v.jpg" alt="Anuncio #2 Video">
+                        <div class="ad-play"></div>
+                        <span class="ad-video-tag">▶ VIDEO</span>
+                    </div>
+                    <div class="ad-head">
+                        <div class="ad-medal g3">3</div>
+                        <div><div class="ad-roas">4,32x</div><div class="ad-roas-label">ROAS</div></div>
+                    </div>
+                    <div class="ad-name">Anuncio #2 · Video</div>
+                    <div class="ad-camp">Mega prima · mejor CTR 2,36%</div>
+                    <div class="ad-sales-row">
+                        <div class="ad-sale"><strong>10</strong><span>Ventas</span></div>
+                        <div class="ad-sale accent"><strong>$1,51M</strong><span>Conversión</span></div>
+                        <div class="ad-sale"><strong>$351K</strong><span>Inversión</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="campaigns-list" style="max-width:1000px;">
+                <div class="campaign-card">
+                    <img class="ad-mini-thumb" src="ads/ad-1.jpg" alt="Anuncio #1">
+                    <div class="camp-name">Anuncio #1 <span class="camp-off-tag">Mega prima · mayor gasto</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">14</div>
+                            <div class="camp-metric-label">Ventas</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value" style="color:#16a34a">$2,39M</div>
+                            <div class="camp-metric-label">Conversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$861K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-roas good">2,78x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <img class="ad-mini-thumb" src="ads/ad-8.jpg" alt="Anuncio #8">
+                    <div class="camp-name">Anuncio #8 <span class="camp-off-tag">Mega prima</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">2</div>
+                            <div class="camp-metric-label">Ventas</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value" style="color:#16a34a">$288K</div>
+                            <div class="camp-metric-label">Conversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$108K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-roas good">2,68x</div>
+                    </div>
+                </div>
+                <div class="campaign-card">
+                    <img class="ad-mini-thumb" src="ads/ad-2.jpg" alt="Anuncio #2">
+                    <div class="camp-name">Anuncio #2 <span class="camp-off-tag">Mega prima</span></div>
+                    <div class="camp-metrics">
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">1</div>
+                            <div class="camp-metric-label">Ventas</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value" style="color:#16a34a">$184K</div>
+                            <div class="camp-metric-label">Conversión</div>
+                        </div>
+                        <div class="camp-metric">
+                            <div class="camp-metric-value">$56K</div>
+                            <div class="camp-metric-label">Inversión</div>
+                        </div>
+                        <div class="camp-roas good">3,29x</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-note slide-note-info">
+                ℹ️ Mega prima invirtió <strong>$2,89M</strong> y generó <strong>$9,39M en ventas</strong> según Meta (ROAS 3,24x · 61 compras). Anuncio #5 es el caballo de batalla ($3,50M en ventas con 4,87x); Anuncio #7 es el más eficiente (6,56x) pero con poco gasto — hay margen para escalarlo.
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 13: TRÁFICO AL PERFIL + WHATSAPP ==================== -->
+        <div class="slide slide-light" id="slide13">
+            <span class="section-tag section-tag-light">Junio · Tráfico al perfil + WhatsApp</span>
+            <h2>El otro lado del <span class="highlight">gasto sin ROAS</span></h2>
+            <p class="subtitle" style="margin-bottom: 18px;">Las campañas de tráfico no venden directo, pero sí generan visitas al perfil y conversaciones · 1–22 jun</p>
+
+            <div class="dual-col">
+                <div class="dual-panel">
+                    <div class="dual-head">
+                        <div class="dual-title">📲 Tráfico al perfil · Instagram</div>
+                    </div>
+                    <div class="dual-big">27.598</div>
+                    <div class="dual-big-label">Visitas al perfil · $158 c/u · $4,36M</div>
+                    <div class="tr-row">
+                        <div class="tr-name">Best Sellers<small>$2,08M invertidos</small></div>
+                        <div class="tr-metric"><div class="tr-val">14.724</div><div class="tr-cost">$142 / visita</div></div>
+                    </div>
+                    <div class="tr-row">
+                        <div class="tr-name">Cartagena · IG Corregido<small>$852K invertidos</small></div>
+                        <div class="tr-metric"><div class="tr-val">6.100</div><div class="tr-cost">$140 / visita</div></div>
+                    </div>
+                    <div class="tr-row">
+                        <div class="tr-name">Contenido existente<small>$498K invertidos</small></div>
+                        <div class="tr-metric"><div class="tr-val">3.644</div><div class="tr-cost">$137 / visita</div></div>
+                    </div>
+                    <div class="tr-row">
+                        <div class="tr-name">Cartagena · IG<small>$925K invertidos</small></div>
+                        <div class="tr-metric"><div class="tr-val">3.130</div><div class="tr-cost">$295 / visita</div></div>
+                    </div>
+                </div>
+
+                <div class="dual-panel">
+                    <div class="dual-head">
+                        <div class="dual-title">💬 WhatsApp · conversaciones</div>
+                    </div>
+                    <div class="dual-big">622</div>
+                    <div class="dual-big-label">Conversaciones · $1.682 c/u · $1,05M</div>
+                    <div class="tr-row">
+                        <div class="tr-name">Wp · Best Sellers + Legado + Kids<small>$809K invertidos</small></div>
+                        <div class="tr-metric"><div class="tr-val">594</div><div class="tr-cost">$1.362 / conv.</div></div>
+                    </div>
+                    <div class="tr-row">
+                        <div class="tr-name">Cartagena · Wp Remarketing<small>$237K invertidos</small></div>
+                        <div class="tr-metric"><div class="tr-val">28</div><div class="tr-cost">$8.467 / conv.</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-note">
+                ⚠️ Los <strong>seguimientos (follows)</strong> no los expone Meta por API — solo "visitas al perfil" como resultado. El tráfico al perfil cuesta $158/visita y WhatsApp $1.682/conversación: hay que definir si ese alcance justifica ~$5,4M sin venta directa, o reasignar a "Mega prima".
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 14: RESUMEN EJECUTIVO ==================== -->
+        <div class="slide" id="slide14">
             <span class="section-tag section-tag-dark">Acumulado 2026</span>
             <h2>Resumen <span class="highlight">ejecutivo</span></h2>
 
             <div class="ytd-hero">
                 <div class="ytd-card">
                     <div class="ytd-label">Ventas netas YTD</div>
-                    <div class="ytd-value">$60,9M</div>
-                    <div class="ytd-sub">Feb + Mar + Abr + May</div>
+                    <div class="ytd-value">$80,8M</div>
+                    <div class="ytd-sub">Feb + Mar + Abr + May + Jun*</div>
                 </div>
                 <div class="ytd-card">
                     <div class="ytd-label">Pedidos YTD</div>
-                    <div class="ytd-value">383</div>
-                    <div class="ytd-sub">75 feb · 119 mar · 70 abr · 119 may</div>
+                    <div class="ytd-value">512</div>
+                    <div class="ytd-sub">75 · 119 · 70 · 119 · 129 jun*</div>
                 </div>
                 <div class="ytd-card">
                     <div class="ytd-label">Inversión Meta YTD</div>
-                    <div class="ytd-value">$34,5M</div>
-                    <div class="ytd-sub">ROAS promedio 1,63x</div>
+                    <div class="ytd-value">$46,7M</div>
+                    <div class="ytd-sub">ROAS promedio 1,52x</div>
                 </div>
                 <div class="ytd-card">
-                    <div class="ytd-label">Mejor mes</div>
-                    <div class="ytd-value">Mayo</div>
-                    <div class="ytd-sub">$20,4M netas · ↑93% vs abril</div>
+                    <div class="ytd-label">Junio (en curso)</div>
+                    <div class="ytd-value">$19,9M</div>
+                    <div class="ytd-sub">en 22 días · proyección ≈ $27M</div>
                 </div>
             </div>
 
@@ -1456,49 +1980,57 @@
                     <div class="timeline-amount">$20,38M</div>
                     <div class="timeline-roas yellow">ROAS 1,46x</div>
                 </div>
+                <div class="timeline-row">
+                    <div class="timeline-month">Junio<small>1 — 22 jun · en curso</small></div>
+                    <div class="timeline-bar-track">
+                        <div class="timeline-bar-fill green" style="width: 98%;"></div>
+                    </div>
+                    <div class="timeline-amount">$19,94M</div>
+                    <div class="timeline-roas red">ROAS 1,21x</div>
+                </div>
             </div>
 
             <div class="insights-list">
                 <div class="insight-item">
                     <div class="insight-icon green">✓</div>
-                    <div class="insight-text"><strong>Mayo es el récord del año.</strong> $20,4M netas (↑93% vs abril) y 119 pedidos — más que el propio mes del Hot Sale. La base madura: ticket $172K (↑15%) y conversión 0,60% (↑21%).</div>
+                    <div class="insight-text"><strong>Junio va camino al récord.</strong> En solo 22 días ya hizo $19,94M netas (≈ todo mayo) y 129 pedidos — más que el mes completo de mayo. Conversión sube a 0,72% (↑14%). Proyección de mes completo ≈ $27M.</div>
                 </div>
                 <div class="insight-item">
                     <div class="insight-icon green">✓</div>
-                    <div class="insight-text"><strong>Las ofertas con urgencia siguen ganando.</strong> "30% OFF SALE" fue la campaña más eficiente (ROAS 3,82x con $727K). Replica la fórmula del Hot Sale: precio full + descuento puntual + creativo fresco.</div>
+                    <div class="insight-text"><strong>"Mega prima" es la fórmula ganadora.</strong> Las campañas de prima de mitad de año (Mega prima 3,28x · Mega prima Videos 3,07x) son las únicas escalando con retorno. Mismo patrón de mayo: gancho de temporada + creativo fresco.</div>
                 </div>
                 <div class="insight-item">
                     <div class="insight-icon green">✓</div>
-                    <div class="insight-text"><strong>Creativos frescos sostienen el volumen.</strong> "Nuevo contenido Abril" lleva 3 meses como mayor inversión rentable (35 compras, ROAS 2,34x). La línea de uniformes (Karl C. Parrish, $1,44M) entra fuerte al top.</div>
+                    <div class="insight-text"><strong>El catálogo de blusones manda.</strong> Bluson Move Black ($2,22M, ↑23%) y Bluson IFW Blanco ($917K, ↑72%) lideran junio. Barranquilla concentra el tráfico (6K sesiones, ↑27%) e Instagram trae $5,44M en ventas.</div>
                 </div>
                 <div class="insight-item">
                     <div class="insight-icon orange">!</div>
-                    <div class="insight-text"><strong>El ROAS bajó a 1,46x porque la inversión casi se duplicó ($10,8M).</strong> ~$1,8M se fue a campañas de tráfico y WhatsApp (Cartagena, perfil, Wp) sin ROAS directo, y Legado RMKT sigue como fuga (0,61x). Reasignar ese gasto a venta directa.</div>
+                    <div class="insight-text"><strong>El ROAS cayó a 1,21x: la inversión sigue subiendo ($12,19M).</strong> ~$4M se fue a tráfico a perfil/Instagram/WhatsApp sin ROAS directo (Best Sellers $2,08M + Cartagena $1,78M). Reasignar ese gasto a "Mega prima" y venta directa.</div>
                 </div>
                 <div class="insight-item">
                     <div class="insight-icon red">!</div>
-                    <div class="insight-text"><strong>Alerta operativa:</strong> la cuenta publicitaria quedó restringida por un pago pendiente al cierre de mayo. Regularizar de inmediato para no frenar la entrega de anuncios en junio.</div>
+                    <div class="insight-text"><strong>El ticket promedio baja a $155K (↓7%).</strong> Más pedidos pero más pequeños: empujar combos y cross-sell para subir el AOV sin depender solo de descuento.</div>
                 </div>
             </div>
 
             <div class="slide-note slide-note-info">
-                ℹ️ Última actualización: cierre 31 may · datos Shopify + Meta Ads (mes completo). Marzo refleja Hot Sale + post (1–10 mar).
+                ℹ️ Última actualización: corte 22 jun · datos Shopify + Meta Ads. Junio es parcial (1–22). Marzo refleja Hot Sale + post (1–10 mar).
             </div>
         </div>
 
-        <!-- ==================== SLIDE 11: CIERRE ==================== -->
-        <div class="slide" id="slide11">
+        <!-- ==================== SLIDE 15: CIERRE ==================== -->
+        <div class="slide" id="slide15">
             <img src="logo-la-real.png" alt="LA REAL" style="width: 110px; margin-bottom: 24px; opacity: 0.9;">
             <div class="brand-name">IM Fit World · 2026</div>
             <h1>Próximos <span class="highlight">pasos</span></h1>
             <p class="subtitle" style="max-width: 680px; line-height: 1.7; margin-bottom: 26px; font-size: 16px;">
-                Mayo cerró como el mejor mes del año: <strong style="color:white">$20,4M</strong> y 119 pedidos. El reto de junio es sostener el volumen subiendo el ROAS: más venta directa, menos tráfico sin retorno.
+                En 22 días junio ya casi iguala a mayo: <strong style="color:white">$19,9M</strong> y 129 pedidos, camino a ~$27M y un nuevo récord. El reto es subir el ROAS: escalar "Mega prima" y cortar la fuga de tráfico.
             </p>
             <div class="hero-pills">
-                <div class="hero-pill">Escalar ofertas con urgencia · SALE 3,82x</div>
-                <div class="hero-pill">Reasignar gasto de tráfico a venta directa</div>
-                <div class="hero-pill">Apagar Legado RMKT (fuga 0,61x)</div>
-                <div class="hero-pill">Regularizar cuenta publicitaria (pago)</div>
+                <div class="hero-pill">Escalar "Mega prima" · ROAS 3,28x</div>
+                <div class="hero-pill">Reasignar ~$4M de tráfico a venta directa</div>
+                <div class="hero-pill">Subir el AOV con combos y cross-sell</div>
+                <div class="hero-pill">Sostener el ritmo hasta cierre de junio</div>
             </div>
         </div>
 
@@ -1511,7 +2043,7 @@
 
     <script>
         let currentSlide = 1;
-        const totalSlides = 11;
+        const totalSlides = 15;
 
         function goToSlide(n) {
             currentSlide = n;
